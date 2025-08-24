@@ -16,7 +16,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Sample data (in a real app, this would come from a database)
+// Sample data for Vision 2020 shop (in a real app, this would come from a database)
 const products = [
   {
     id: 1,
@@ -26,7 +26,7 @@ const products = [
     image: "/images/round-glasses.jpg",
     description: "Timeless round frames with premium materials",
     inStock: true,
-    brand: "OptiStyle"
+    brand: "Vision 2020"
   },
   {
     id: 2,
@@ -36,27 +36,87 @@ const products = [
     image: "/images/aviator-sunglasses.jpg",
     description: "Classic aviator style with UV400 protection",
     inStock: true,
-    brand: "SunShield"
+    brand: "Vision 2020"
   },
   {
     id: 3,
-    name: "Daily Contact Lenses",
-    category: "contacts",
-    price: 89.99,
-    image: "/images/contact-lenses.jpg",
-    description: "30-day supply of comfortable daily lenses",
+    name: "Computer Glasses Pro",
+    category: "glasses",
+    price: 249.99,
+    image: "/images/computer-glasses.jpg",
+    description: "Blue light blocking glasses for digital eye strain",
     inStock: true,
-    brand: "ClearView"
+    brand: "Vision 2020"
   },
   {
     id: 4,
-    name: "Rectangular Frames",
-    category: "glasses",
-    price: 249.99,
-    image: "/images/rectangular-glasses.jpg",
-    description: "Modern rectangular frames for professional look",
+    name: "Kids Adventure Frames",
+    category: "kids",
+    price: 149.99,
+    image: "/images/kids-glasses.jpg",
+    description: "Durable and fun frames designed for active children",
+    inStock: true,
+    brand: "Vision 2020"
+  },
+  {
+    id: 5,
+    name: "Premium Sunglasses",
+    category: "sunglasses",
+    price: 399.99,
+    image: "/images/premium-sunglasses.jpg",
+    description: "Luxury sunglasses with polarized lenses",
     inStock: false,
-    brand: "OptiStyle"
+    brand: "Vision 2020"
+  },
+  {
+    id: 6,
+    name: "Modern Rectangular Frames",
+    category: "glasses",
+    price: 279.99,
+    image: "/images/rectangular-glasses.jpg",
+    description: "Contemporary rectangular frames for professional look",
+    inStock: true,
+    brand: "Vision 2020"
+  },
+  {
+    id: 7,
+    name: "Kids Sports Glasses",
+    category: "kids",
+    price: 179.99,
+    image: "/images/kids-sports.jpg",
+    description: "Impact-resistant sports glasses for active kids",
+    inStock: true,
+    brand: "Vision 2020"
+  },
+  {
+    id: 8,
+    name: "Computer Glasses Elite",
+    category: "glasses",
+    price: 329.99,
+    image: "/images/computer-elite.jpg",
+    description: "Advanced blue light protection with anti-reflective coating",
+    inStock: true,
+    brand: "Vision 2020"
+  },
+  {
+    id: 9,
+    name: "Designer Sunglasses",
+    category: "sunglasses",
+    price: 499.99,
+    image: "/images/designer-sunglasses.jpg",
+    description: "Exclusive designer sunglasses with premium materials",
+    inStock: true,
+    brand: "Vision 2020"
+  },
+  {
+    id: 10,
+    name: "Kids Fashion Frames",
+    category: "kids",
+    price: 129.99,
+    image: "/images/kids-fashion.jpg",
+    description: "Trendy and colorful frames for fashion-forward kids",
+    inStock: true,
+    brand: "Vision 2020"
   }
 ];
 
@@ -85,13 +145,22 @@ app.get('/api/products', (req, res) => {
   let filteredProducts = products;
   
   if (category) {
-    filteredProducts = filteredProducts.filter(p => p.category === category);
+    // Handle computer-glasses category specially
+    if (category === 'computer-glasses') {
+      filteredProducts = products.filter(p => 
+        p.category === 'glasses' && 
+        p.name.toLowerCase().includes('computer')
+      );
+    } else {
+      filteredProducts = products.filter(p => p.category === category);
+    }
   }
   
   if (search) {
     filteredProducts = filteredProducts.filter(p => 
       p.name.toLowerCase().includes(search.toLowerCase()) ||
-      p.brand.toLowerCase().includes(search.toLowerCase())
+      p.brand.toLowerCase().includes(search.toLowerCase()) ||
+      p.description.toLowerCase().includes(search.toLowerCase())
     );
   }
   
@@ -132,12 +201,76 @@ app.post('/api/appointments', (req, res) => {
 
 app.get('/api/categories', (req, res) => {
   const categories = [
-    { id: 'glasses', name: 'Eyeglasses', icon: '👓' },
+    { id: 'glasses', name: 'Prescription Glasses', icon: '👓' },
     { id: 'sunglasses', name: 'Sunglasses', icon: '🕶️' },
+    { id: 'computer-glasses', name: 'Computer Glasses', icon: '💻' },
+    { id: 'kids', name: 'Kids Collection', icon: '👶' },
     { id: 'contacts', name: 'Contact Lenses', icon: '🔍' },
     { id: 'accessories', name: 'Accessories', icon: '🧰' }
   ];
   res.json(categories);
+});
+
+// New API endpoint for shop categories
+app.get('/api/shop-categories', (req, res) => {
+  const shopCategories = [
+    {
+      id: 'sunglasses',
+      name: 'Sunglasses Collection',
+      description: 'Discover our premium collection of stylish and protective sunglasses',
+      icon: '🕶️',
+      productCount: products.filter(p => p.category === 'sunglasses').length
+    },
+    {
+      id: 'computer-glasses',
+      name: 'Computer Glasses',
+      description: 'Specialized eyewear to protect your eyes from digital strain',
+      icon: '💻',
+      productCount: products.filter(p => p.category === 'glasses' && p.name.toLowerCase().includes('computer')).length
+    },
+    {
+      id: 'kids',
+      name: 'Kids Collection',
+      description: 'Fun, durable, and safe eyewear designed specifically for children',
+      icon: '👶',
+      productCount: products.filter(p => p.category === 'kids').length
+    },
+    {
+      id: 'glasses',
+      name: 'Prescription Glasses',
+      description: 'Classic and modern frames for all your vision needs',
+      icon: '👓',
+      productCount: products.filter(p => p.category === 'glasses').length
+    }
+  ];
+  res.json(shopCategories);
+});
+
+// API endpoint to get products by shop category
+app.get('/api/shop-categories/:categoryId/products', (req, res) => {
+  const { categoryId } = req.params;
+  let categoryProducts = [];
+  
+  switch (categoryId) {
+    case 'sunglasses':
+      categoryProducts = products.filter(p => p.category === 'sunglasses');
+      break;
+    case 'computer-glasses':
+      categoryProducts = products.filter(p => 
+        p.category === 'glasses' && p.name.toLowerCase().includes('computer')
+      );
+      break;
+    case 'kids':
+      categoryProducts = products.filter(p => p.category === 'kids');
+      break;
+    case 'glasses':
+      categoryProducts = products.filter(p => p.category === 'glasses');
+      break;
+    default:
+      return res.status(404).json({ error: 'Category not found' });
+  }
+  
+  res.json(categoryProducts);
 });
 
 // Serve the main application
@@ -146,6 +279,7 @@ app.get('*', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`🚀 Optical Store App running on port ${PORT}`);
+  console.log(`🚀 Vision 2020 Optical Store App running on port ${PORT}`);
   console.log(`📱 Open http://localhost:${PORT} in your browser`);
+  console.log(`🛍️ Shop categories: Sunglasses, Computer Glasses, Kids, Prescription Glasses`);
 });

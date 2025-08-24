@@ -9,6 +9,8 @@ const appointmentForm = document.getElementById('appointmentForm');
 const productModal = document.getElementById('productModal');
 const modalContent = document.getElementById('modalContent');
 const closeModal = document.querySelector('.close');
+const shopCategoryModal = document.getElementById('shopCategoryModal');
+const shopCategoryContent = document.getElementById('shopCategoryContent');
 
 // State
 let currentProducts = [];
@@ -43,6 +45,9 @@ function setupEventListeners() {
     window.addEventListener('click', function(e) {
         if (e.target === productModal) {
             closeProductModal();
+        }
+        if (e.target === shopCategoryModal) {
+            closeShopCategoryModal();
         }
     });
 }
@@ -81,6 +86,75 @@ function scrollToSection(sectionId) {
             block: 'start'
         });
     }
+}
+
+// Shop Category Functions
+function openShopCategory(categoryId) {
+    const categoryData = getCategoryData(categoryId);
+    const products = getProductsByCategory(categoryId);
+    
+    shopCategoryContent.innerHTML = `
+        <div class="shop-category-header">
+            <h2>${categoryData.name}</h2>
+            <p>${categoryData.description}</p>
+        </div>
+        <div class="shop-category-products">
+            ${products.map(product => `
+                <div class="product-card shop-category-product" onclick="showProductDetails(${product.id})">
+                    <div class="product-image">
+                        <i class="fas fa-${getProductIcon(product.category)}"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <div class="product-brand">${product.brand}</div>
+                        <div class="product-price">$${product.price.toFixed(2)}</div>
+                        <p class="product-description">${product.description}</p>
+                        <span class="stock-status ${product.inStock ? 'in-stock' : 'out-of-stock'}">
+                            ${product.inStock ? 'In Stock' : 'Out of Stock'}
+                        </span>
+                    </div>
+                </div>
+            `).join('')}
+        </div>
+    `;
+    
+    shopCategoryModal.style.display = 'block';
+}
+
+function closeShopCategoryModal() {
+    shopCategoryModal.style.display = 'none';
+}
+
+function getCategoryData(categoryId) {
+    const categories = {
+        'sunglasses': {
+            name: 'Sunglasses Collection',
+            description: 'Discover our premium collection of stylish and protective sunglasses'
+        },
+        'computer-glasses': {
+            name: 'Computer Glasses',
+            description: 'Specialized eyewear to protect your eyes from digital strain'
+        },
+        'kids': {
+            name: 'Kids Collection',
+            description: 'Fun, durable, and safe eyewear designed specifically for children'
+        },
+        'glasses': {
+            name: 'Prescription Glasses',
+            description: 'Classic and modern frames for all your vision needs'
+        }
+    };
+    return categories[categoryId] || { name: 'Category', description: 'Browse our collection' };
+}
+
+function getProductsByCategory(categoryId) {
+    const allProducts = getDefaultProducts();
+    return allProducts.filter(product => {
+        if (categoryId === 'computer-glasses') {
+            return product.category === 'glasses' && product.name.toLowerCase().includes('computer');
+        }
+        return product.category === categoryId;
+    });
 }
 
 // Load Categories
@@ -189,7 +263,7 @@ function getDefaultProducts() {
             price: 199.99,
             description: "Timeless round frames with premium materials",
             inStock: true,
-            brand: "OptiStyle"
+            brand: "Vision 2020"
         },
         {
             id: 2,
@@ -198,7 +272,61 @@ function getDefaultProducts() {
             price: 299.99,
             description: "Classic aviator style with UV400 protection",
             inStock: true,
-            brand: "SunShield"
+            brand: "Vision 2020"
+        },
+        {
+            id: 3,
+            name: "Computer Glasses Pro",
+            category: "glasses",
+            price: 249.99,
+            description: "Blue light blocking glasses for digital eye strain",
+            inStock: true,
+            brand: "Vision 2020"
+        },
+        {
+            id: 4,
+            name: "Kids Adventure Frames",
+            category: "kids",
+            price: 149.99,
+            description: "Durable and fun frames designed for active children",
+            inStock: true,
+            brand: "Vision 2020"
+        },
+        {
+            id: 5,
+            name: "Premium Sunglasses",
+            category: "sunglasses",
+            price: 399.99,
+            description: "Luxury sunglasses with polarized lenses",
+            inStock: false,
+            brand: "Vision 2020"
+        },
+        {
+            id: 6,
+            name: "Modern Rectangular Frames",
+            category: "glasses",
+            price: 279.99,
+            description: "Contemporary rectangular frames for professional look",
+            inStock: true,
+            brand: "Vision 2020"
+        },
+        {
+            id: 7,
+            name: "Kids Sports Glasses",
+            category: "kids",
+            price: 179.99,
+            description: "Impact-resistant sports glasses for active kids",
+            inStock: true,
+            brand: "Vision 2020"
+        },
+        {
+            id: 8,
+            name: "Computer Glasses Elite",
+            category: "glasses",
+            price: 329.99,
+            description: "Advanced blue light protection with anti-reflective coating",
+            inStock: true,
+            brand: "Vision 2020"
         }
     ];
 }
@@ -380,6 +508,7 @@ window.addEventListener('scroll', function() {
 document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
         closeProductModal();
+        closeShopCategoryModal();
     }
 });
 
