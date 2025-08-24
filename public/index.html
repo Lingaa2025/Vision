@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision 2020 - Premium Optical Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-eye"></i>
+                <span>Vision 2020</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#shop" class="nav-link">Shop Now</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#services" class="nav-link">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#appointments" class="nav-link">Book Appointment</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Vision 2020</h1>
+            <p>Your premier destination for quality eyewear and exceptional eye care</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-large" onclick="scrollToSection('shop')">
+                    <i class="fas fa-shopping-bag"></i>
+                    Start Shopping Now
+                </button>
+                <button class="btn btn-secondary" onclick="scrollToSection('appointments')">
+                    <i class="fas fa-calendar-alt"></i>
+                    Book Appointment
+                </button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="glasses-showcase">
+                <i class="fas fa-glasses"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section - Main Focus -->
+    <section id="shop" class="shop-section">
+        <div class="container">
+            <div class="shop-header">
+                <h2>Vision 2020 Shop</h2>
+                <p>Discover our premium collection of eyewear for every need</p>
+            </div>
+            
+            <!-- Shop Categories -->
+            <div class="shop-categories">
+                <div class="category-card featured" onclick="openShopCategory('sunglasses')">
+                    <div class="category-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3>Sunglasses</h3>
+                    <p>Stylish protection for your eyes</p>
+                    <span class="category-arrow">→</span>
+                </div>
+                
+                <div class="category-card featured" onclick="openShopCategory('computer-glasses')">
+                    <div class="category-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Computer Glasses</h3>
+                    <p>Digital eye strain protection</p>
+                    <span class="category-arrow">→</span>
+                </div>
+                
+                <div class="category-card featured" onclick="openShopCategory('kids')">
+                    <div class="category-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3>Kids Collection</h3>
+                    <p>Fun and durable frames for children</p>
+                    <span class="category-arrow">→</span>
+                </div>
+                
+                <div class="category-card featured" onclick="openShopCategory('glasses')">
+                    <div class="category-icon">
+                        <i class="fas fa-glasses"></i>
+                    </div>
+                    <h3>Prescription Glasses</h3>
+                    <p>Classic and modern frames</p>
+                    <span class="category-arrow">→</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2>Shop by Category</h2>
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Categories will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Products</h2>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search products...">
+                    <button id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Comprehensive Eye Exams</h3>
+                    <p>Professional eye examinations using advanced technology</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-glasses"></i>
+                    </div>
+                    <h3>Frame Fitting</h3>
+                    <p>Expert consultation to find your perfect frame</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-eye-dropper"></i>
+                    </div>
+                    <h3>Contact Lens Fitting</h3>
+                    <p>Professional contact lens consultation and fitting</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Repairs & Adjustments</h3>
+                    <p>Quick repairs and adjustments for your eyewear</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointments Section -->
+    <section id="appointments" class="appointments">
+        <div class="container">
+            <h2>Book Your Appointment</h2>
+            <div class="appointment-content">
+                <div class="appointment-form">
+                    <form id="appointmentForm">
+                        <div class="form-group">
+                            <label for="patientName">Full Name</label>
+                            <input type="text" id="patientName" name="patientName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentDate">Preferred Date</label>
+                            <input type="date" id="appointmentDate" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentTime">Preferred Time</label>
+                            <select id="appointmentTime" name="time" required>
+                                <option value="">Select time</option>
+                                <option value="9:00 AM">9:00 AM</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="11:00 AM">11:00 AM</option>
+                                <option value="1:00 PM">1:00 PM</option>
+                                <option value="2:00 PM">2:00 PM</option>
+                                <option value="3:00 PM">3:00 PM</option>
+                                <option value="4:00 PM">4:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentType">Service Type</label>
+                            <select id="appointmentType" name="type" required>
+                                <option value="">Select service</option>
+                                <option value="Eye Exam">Eye Exam</option>
+                                <option value="Contact Lens Fitting">Contact Lens Fitting</option>
+                                <option value="Frame Fitting">Frame Fitting</option>
+                                <option value="Follow-up">Follow-up</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-calendar-check"></i>
+                            Book Appointment
+                        </button>
+                    </form>
+                </div>
+                <div class="appointment-info">
+                    <h3>Why Choose Vision 2020?</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Experienced optometrists</li>
+                        <li><i class="fas fa-check"></i> Latest eye care technology</li>
+                        <li><i class="fas fa-check"></i> Wide selection of frames</li>
+                        <li><i class="fas fa-check"></i> Flexible appointment times</li>
+                        <li><i class="fas fa-check"></i> Insurance accepted</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>123 Vision Street<br>Optical District, CA 90210</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>(555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@vision2020.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Hours</h4>
+                            <p>Mon-Fri: 9AM-6PM<br>Sat: 10AM-4PM<br>Sun: Closed</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map"></i>
+                        <p>Interactive Map</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Vision 2020</h3>
+                    <p>Your trusted partner for premium eyewear and professional eye care services.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#shop">Shop</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#appointments">Appointments</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Shop Categories</h4>
+                    <ul>
+                        <li>Sunglasses</li>
+                        <li>Computer Glasses</li>
+                        <li>Kids Collection</li>
+                        <li>Prescription Glasses</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>📞 (555) 123-4567</p>
+                    <p>📧 info@vision2020.com</p>
+                    <p>📍 123 Vision Street, CA 90210</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Vision 2020. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalContent">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Shop Category Modal -->
+    <div id="shopCategoryModal" class="modal">
+        <div class="modal-content shop-category-modal">
+            <span class="close">&times;</span>
+            <div id="shopCategoryContent">
+                <!-- Shop category content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
